@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Venus Store • Payment</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+* { box-sizing: border-box }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #e5e7eb;
+
+  background:
+    radial-gradient(
+      circle at top,
+      rgba(255,255,255,.04),
+      rgba(20,20,24,.92)
+    ),
+    url("bg.jpg") center / cover no-repeat fixed;
+}
+
+/* jaring halus */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      rgba(255,255,255,.035) 0,
+      rgba(255,255,255,.035) 1px,
+      transparent 1px,
+      transparent 42px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(255,255,255,.03) 0,
+      rgba(255,255,255,.03) 1px,
+      transparent 1px,
+      transparent 42px
+    );
+  pointer-events: none;
+  z-index: 0;
+}
+.card {
+  position: relative;
+  z-index: 1;
+  width: 360px;
+  background: rgba(24,24,28,.92);
+  border-radius: 20px;
+  padding: 30px;
+  border: 1px solid rgba(255,255,255,.08);
+  box-shadow:
+    0 30px 60px rgba(0,0,0,.7),
+    inset 0 1px 0 rgba(255,255,255,.05);
+}
+
+
+.brand {
+  text-align: center;
+  margin-bottom: 22px;
+}
+
+.brand h1 {
+  font-size: 22px;
+  margin: 0;
+  font-weight: 600;
+  letter-spacing: .3px;
+}
+
+.brand p {
+  margin: 6px 0 0;
+  font-size: 13px;
+  color: #9ca3af;
+}
+
+label {
+  font-size: 13px;
+  color: #cbd5f5;
+}
+
+input, select {
+  width: 100%;
+  margin-top: 6px;
+  margin-bottom: 18px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #111114;
+  border: 1px solid rgba(255,255,255,.1);
+  color: #fff;
+  font-size: 14px;
+}
+
+input:focus, select:focus {
+  outline: none;
+  border-color: rgba(255,255,255,.3);
+}
+
+button {
+  width: 100%;
+  padding: 14px;
+  border-radius: 14px;
+  border: none;
+  background: #e5e7eb;
+  color: #111;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: .2s;
+}
+
+button:hover {
+  background: #f3f4f6;
+}
+
+.note {
+  margin-top: 18px;
+  font-size: 12px;
+  color: #9ca3af;
+  text-align: center;
+}
+
+/* badge rifzz */
+.badge {
+  position: fixed;
+  right: 14px;
+  bottom: 14px;
+  background: rgba(20,20,24,.85);
+  border: 1px solid rgba(255,255,255,.12);
+  color: #e5e7eb;
+  font-size: 11px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 10px 25px rgba(0,0,0,.6);
+}
+
+.badge button {
+  background: none;
+  border: none;
+  color: #9ca3af;
+  font-size: 12px;
+  cursor: pointer;
+  padding: 0;
+}
+</style>
+</head>
+<body>
+
+<div class="card">
+  <div class="brand">
+    <h1>Venus Payment</h1>
+    <p>Pembayaran aman & terpercaya</p>
+  </div>
+
+  <label>Nominal Pembayaran (Rp)</label>
+  <input type="number" id="amount" placeholder="Contoh: 20000" min="1000">
+
+  <label>Metode Pembayaran</label>
+  <select id="method">
+    <option value="all">Semua Metode</option>
+    <option value="qris">QRIS Saja</option>
+  </select>
+
+  <button onclick="pay()">Bayar Sekarang</button>
+
+  <div class="note">
+    Proses cepat • Tanpa ribet
+  </div>
+</div>
+
+<div class="badge" id="rifzzBadge">
+  <legend>Made with Rifzz</legend>
+  <button onclick="document.getElementById('rifzzBadge').style.display='none'">✕</button>
+</div>
+
+<script>
+function pay() {
+  const amount = document.getElementById("amount").value
+  const method = document.getElementById("method").value
+
+  if (!amount || amount < 1000) {
+    alert("Nominal tidak valid")
+    return
+  }
+
+  const slug = "venusstore"
+  const orderId = "VENUS-" + Date.now()
+
+  let url = `https://app.pakasir.com/pay/${slug}/${amount}?order_id=${orderId}`
+
+  if (method === "qris") {
+    url += "&qris_only=1"
+  }
+
+  url += "&redirect=" + encodeURIComponent(
+    window.location.origin + "/sukses.html"
+  )
+
+  window.location.href = url
+}
+</script>
+
+</body>
+</html>
